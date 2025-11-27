@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Мой Telegram Web App</title>
+    <script src="https://telegram.org/js/telegram-web-app.js"></script>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        padding: 20px;
+        background-color: var(--tg-theme-bg-color, #ffffff);
+        color: var(--tg-theme-text-color, #000000);
+      }
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+        background-color: var(--tg-theme-button-color, #2481cc);
+        color: var(--tg-theme-button-text-color, #ffffff);
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>Привет из Telegram Web App</h1>
+    <p>Это веб-приложение внутри Телеграма</p>
+
+    <button onclick="showUserInfo()">Показать информацию</button>
+    <button onclick="sendData()">Отправить данные</button>
+
+    <div id="user-info"></div>
+
+    <script>
+      const tg = window.Telegram.WebApp;
+
+      tg.MainButton.setText('Готово');
+      tg.MainButton.show();
+
+      function showUserInfo() {
+        const user = tg.initDataUnsafe.user;
+        const infoDiv = document.getElementById('user-info');
+
+        if (user) {
+          infoDiv.innerHTML = `
+                    <h3>Информация о пользователе:</h3>
+                    <p>ID: ${user.id}</p>
+                    <p>Имя: ${user.first_name}</p>
+                    <p>Фамилия: ${user.last_name || 'Не указана'}</p>
+                    <p>Username: @${user.username || 'Не указан'}</p>
+                `;
+        } else {
+          infoDiv.innerHTML = '<p>Информация о пользователе недоступна</p>';
+        }
+      }
+
+      function sendData() {
+        const data = {
+          action: 'button_click',
+          timestamp: new Date().toISOString(),
+        };
+        console.log(data);
+        tg.sendData(JSON.stringify(data));
+        tg.close();
+      }
+
+      tg.MainButton.onClick(() => {
+        sendData();
+      });
+
+      tg.expand();
+    </script>
+  </body>
+</html>
